@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [MEDIUM] Add concurrency group to "build-release.yml"
+# - [MEDIUM] 3 jobs clone the repo — consider artifact sharing
+# Estimated savings: ~3 min/run
+#
 name: build
 on:
   workflow_dispatch:
@@ -6,6 +12,10 @@ on:
     tags: ["*"]
   pull_request:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
